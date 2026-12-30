@@ -5,7 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 10.0.2.2 means "my computer" when seen from the Android emulator.
 // On a real phone, use your computer's IP instead, e.g. http://192.168.1.20:8000/api
-const String baseUrl = 'http://10.0.2.2:8000/api';
+// For Render, use your public address, e.g. 'https://ahoe-api.onrender.com/api'
+const String baseUrl = 'https://ahoe-api-xs52.onrender.com/api';
 
 class ApiException implements Exception {
   ApiException(this.message);
@@ -46,8 +47,8 @@ class Api {
     http.Response res;
     try {
       res = method == 'GET'
-          ? await http.get(uri, headers: headers).timeout(const Duration(seconds: 15))
-          : await http.post(uri, headers: headers, body: jsonEncode(body ?? {})).timeout(const Duration(seconds: 15));
+          ? await http.get(uri, headers: headers).timeout(const Duration(seconds: 70))
+          : await http.post(uri, headers: headers, body: jsonEncode(body ?? {})).timeout(const Duration(seconds: 70));
     } catch (_) {
       throw ApiException('Impossible de joindre le serveur. Is "php artisan serve" running?');
     }
